@@ -20,21 +20,21 @@ people cannot sign in on Monday. The two classic shapes:
 Both parse cleanly. Both return success at every step. So the interesting part
 of this tool is not the writing, it is the refusing.
 
-```
-=== an HR export that came back empty ===
-source rejected: hr.csv has a header but no rows - refusing to treat that
-as every employee having left
+**A file that says every employee has left.** It parses, it is well formed,
+and it is wrong. Two gates trip and not one account is touched.
 
-=== a file that says every employee has left ===
-{'disable_user': 7}
+![Safety gates blocking a run that would disable every account](screenshots/01.png)
 
-BLOCK  bulk disable within limit    7 of 7 managed accounts (100%, limit 20%)
-BLOCK  source has active people     0 people in the source
-PASS   bulk create within limit     0 new accounts against 7 managed
-PASS   group removals within limit  0 membership removals
+**An export that came back empty.** The commonest failure of all, and the one
+that reads as "everybody resigned" to a tool that trusts its input.
 
-a safety gate blocked this run. Nothing was changed.
-```
+![An empty HR export is rejected rather than treated as every employee leaving](screenshots/02.png)
+
+**A real change, for contrast.** Grace Hopper moves from Operations to
+Finance: the fields that differ are named with their before and after, one
+group is joined and one is left, and the other six people are already correct.
+
+![A departmental move planned field by field](screenshots/03.png)
 
 ## How it runs
 
@@ -129,8 +129,10 @@ maximum, and rotating one is a thirty-second job.
 ## Tests
 
 ```bash
-python -m pytest tests -q     # 18 passed
+python -m pytest tests -q
 ```
+
+![18 tests passing without a tenant](screenshots/04.png)
 
 No tenant, no token, no network. The source rules, the naming, the group
 rules, the plan and the gates are all pure functions over data, so the

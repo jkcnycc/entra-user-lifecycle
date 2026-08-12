@@ -183,6 +183,10 @@ def main() -> None:
                         help="execute the plan; without this it is a dry run")
     parser.add_argument("--force", action="store_true",
                         help="apply even though a safety gate blocked")
+    parser.add_argument("--demo-domain",
+                        help="show this domain in the output instead of the "
+                             "real one - for screenshots and documentation, "
+                             "it changes nothing that is sent to Graph")
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING,
                         format="%(levelname)s %(message)s")
@@ -200,7 +204,7 @@ def main() -> None:
             # fewer permissions on the app registration.
             print("set ENTRA_DOMAIN in .env, e.g. contoso.onmicrosoft.com")
             raise SystemExit(1)
-        print(f"tenant domain: {domain}\n")
+        print(f"tenant domain: {args.demo_domain or domain}\n")
 
         try:
             people = load_people(args.source, domain)
@@ -227,7 +231,10 @@ def main() -> None:
     print(f"{'action':<14}{'subject':<50}detail")
     print("-" * 96)
     for action in plan.actions:
-        print(action)
+        line = str(action)
+        if args.demo_domain:
+            line = line.replace(domain, args.demo_domain)
+        print(line)
     print("-" * 96)
     print(f"{plan.summary()}, {plan.unchanged} already correct\n")
 
