@@ -20,7 +20,8 @@ class Gate:
     detail: str
 
     def __str__(self) -> str:
-        return f"{'PASS' if self.passed else 'BLOCK'}  {self.name:<34}{self.detail}"
+        verdict = "PASS" if self.passed else "BLOCK"
+        return f"{verdict:<7}{self.name:<34}{self.detail}"
 
 
 def check(plan: Plan, people_count: int, managed_count: int = 0,

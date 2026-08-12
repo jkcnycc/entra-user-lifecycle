@@ -1,0 +1,9 @@
+employee_id,given_name,surname,department,job_title,status
+E001,Ada,Lovelace,Engineering,Senior Engineer,active
+E002,Alan,Turing,Engineering,Head of Engineering,active
+E003,Grace,Hopper,Finance,Finance Director,active
+E004,Katherine,Johnson,Finance,Analyst,active
+E005,Jean,Bartik,Engineering,Engineer,active
+E006,Margaret,Hamilton,Engineering,Director of Software,active
+E007,Dorothy,Vaughan,Operations,Supervisor,active
+E008,Mary,Jackson,Finance,Senior Analyst,leaver
